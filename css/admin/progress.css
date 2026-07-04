@@ -1,0 +1,28 @@
+/* Thanh % — dùng chung token với admin/style.css */
+.progress {
+    display: block;
+    position: relative;
+    height: 10px;
+    width: 300px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress:not(:last-child) {
+    margin-bottom: 6px;
+}
+
+.progress-bar {
+    position: absolute;
+    height: 100%;
+    left: 0;
+    border-radius: 999px;
+    transition: width .4s ease;
+}
+
+/* background color class */
+.bg-info { background: var(--primary); }
+.bg-danger { background: var(--danger); }
+.bg-success { background: var(--success); }
+.bg-warning { background: var(--gold); }

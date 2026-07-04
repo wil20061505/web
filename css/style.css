@@ -1,0 +1,258 @@
+/* =========================================================
+   THE GIOI DIEN THOAI — DESIGN SYSTEM
+   Tokens, reset, typography, shared utilities
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+    /* --- Color tokens --- */
+    --ink: #10131C;
+    --ink-soft: #565C70;
+    --muted: #9096A8;
+    --bg: #F3F4F9;
+    --surface: #FFFFFF;
+    --line: #E7E9F1;
+    --line-strong: #D6D9E6;
+
+    --primary: #2F5EFF;
+    --primary-dark: #1E3FCC;
+    --primary-deep: #0B1440;
+    --primary-tint: #EAEFFF;
+
+    --accent: #FF5B3D;
+    --accent-dark: #E6431F;
+    --gold: #FFB020;
+    --success: #1FAE6B;
+    --danger: #FF3B3B;
+
+    /* --- Type --- */
+    --font-display: 'Space Grotesk', 'Inter', sans-serif;
+    --font-body: 'Inter', 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', monospace;
+
+    /* --- Elevation / radius --- */
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 22px;
+    --shadow-sm: 0 1px 2px rgba(16, 19, 28, .06);
+    --shadow-md: 0 8px 24px rgba(16, 19, 28, .08);
+    --shadow-lg: 0 20px 48px rgba(16, 19, 28, .14);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    outline: none;
+    box-sizing: border-box;
+    font-family: var(--font-body);
+}
+
+html, body {
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+}
+
+a {
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.clear {
+    clear: both;
+    line-height: 0;
+}
+
+/* căn giữa section, và set độ rộng lớn nhất là 1200px */
+section {
+    max-width: 1205px;
+    margin: 0 auto;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 24px 0;
+}
+
+.flexContain {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* Use for auto clear float */
+.group:before,
+.group:after {
+    content: "";
+    display: table;
+}
+
+.group:after {
+    clear: both;
+}
+
+.group {
+    zoom: 1;
+}
+
+/* =========== Loader =========== */
+.loader {
+    border: 4px solid var(--line);
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    animation: spin .8s linear infinite;
+    margin: 16px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* =========== Alert Toast =========== */
+#alert {
+    z-index: 200;
+    display: block;
+    position: fixed;
+    bottom: 30px;
+    right: 20px;
+    padding: 16px 20px;
+    max-width: 320px;
+    background: var(--ink);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    color: #fff;
+    font-weight: 500;
+    font-size: 14px;
+    transition: .3s ease;
+    transform: translateY(10px);
+}
+
+#closebtn {
+    margin-left: 15px;
+    color: rgba(255,255,255,.6);
+    font-weight: bold;
+    float: right;
+    font-size: 20px;
+    line-height: 18px;
+    transition: .2s;
+}
+#closebtn:hover { color: #fff; }
+
+/* =========== Scroll-to buttons =========== */
+#goto-top-page, #goto-bot-page {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 16px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    line-height: 42px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: .2s ease;
+}
+#goto-top-page:hover, #goto-bot-page:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+#goto-bot-page { left: 20px; right: auto; bottom: 20px; }
+
+/* =========== Scrollbar =========== */
+::-webkit-scrollbar { width: .6em; height: .6em; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* =========== Tooltip =========== */
+.tooltip {
+    position: absolute;
+    display: inline-block;
+    bottom: 8px;
+    right: 8px;
+}
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 140px;
+    background: var(--ink);
+    color: #fff;
+    text-align: center;
+    border-radius: var(--radius-s);
+    padding: 6px 8px;
+    position: absolute;
+    z-index: 21;
+    bottom: 150%;
+    left: 50%;
+    margin-left: -75px;
+    opacity: 0;
+    font-size: 12px;
+    transition: opacity 0.25s;
+}
+.tooltip .tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--ink) transparent transparent transparent;
+}
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* live-stock ping dot (unused currently, kept for compatibility) */
+.dot {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 100%;
+    display: block;
+}
+.dot .ping {
+    border: 1px solid var(--accent);
+    width: 10px; height: 10px;
+    opacity: 1;
+    background: rgba(255,91,61,.2);
+    border-radius: 100%;
+    animation: sonar 1.25s linear infinite;
+    display: block;
+    margin: -1px 0 0 -1px;
+}
+@keyframes sonar {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+}
+
+/* =========== Generic buttons (used sitewide) =========== */
+.btn-primary {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radius-s);
+    cursor: pointer;
+    transition: .2s ease;
+}
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }

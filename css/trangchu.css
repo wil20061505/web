@@ -1,0 +1,351 @@
+/* ==== Company / brand filter row ==== */
+.companyMenu {
+    margin: 18px 0 30px;
+    gap: 10px;
+}
+
+.companyMenu button {
+    box-sizing: border-box;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    border-radius: var(--radius-s);
+    height: 44px;
+    padding: 0 14px;
+    line-height: 44px;
+    transition: .2s ease;
+    cursor: pointer;
+}
+
+.companyMenu button:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+    z-index: 20;
+}
+
+.companyMenu button img {
+    max-height: 26px;
+    vertical-align: middle;
+}
+
+.companysFilter {
+    display: none;
+}
+
+/* ==== Dropdown filters — dạng pill ==== */
+/* ==================== BỘ LỌC ==================== */
+
+.timNangCao {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 18px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+}
+
+/* Dropdown */
+
+.dropdown {
+    position: relative;
+}
+
+.dropbtn {
+    min-width: 170px;
+    height: 45px;
+    padding: 0 18px;
+    border: 1px solid #dcdfe6;
+    border-radius: 10px;
+    background: #fff;
+    color: #333;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    transition: .25s;
+}
+
+.dropbtn:hover {
+    background: #f5f7fa;
+    border-color: #3498db;
+    color: #3498db;
+    box-shadow: 0 5px 15px rgba(52, 152, 219, .15);
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 52px;
+    left: 0;
+    min-width: 220px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .18);
+    z-index: 999;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content a,
+.dropdown-content label {
+    display: block;
+    padding: 12px 16px;
+    color: #444;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.dropdown-content a:hover,
+.dropdown-content label:hover {
+    background: #3498db;
+    color: #fff;
+}
+
+/* Ô tìm */
+
+.filterName {
+    flex: 1;
+    min-width: 250px;
+}
+
+.filterName input {
+    width: 100%;
+    height: 45px;
+    padding: 0 18px;
+    border: 1px solid #dcdfe6;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: .25s;
+}
+
+.filterName input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, .18);
+}
+
+/* Các bộ lọc đã chọn */
+
+.choosedFilter {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.choosedFilter span {
+    background: #3498db;
+    color: #ff0000;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.choosedFilter span i {
+    cursor: pointer;
+}
+
+.choosedFilter span:hover {
+    background: #2980b9;
+}
+
+/* Mobile */
+
+@media(max-width:768px) {
+
+    .timNangCao {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dropbtn {
+        width: 100%;
+    }
+
+    .filterName {
+        width: 100%;
+    }
+
+    .dropdown-content {
+        width: 100%;
+    }
+}
+
+#divSoLuongSanPham {
+    margin: 5px 0;
+    padding: 8px 14px;
+    color: var(--muted);
+    background: var(--ink);
+    border-radius: var(--radius-s);
+    font-weight: 500;
+    font-size: 13px;
+}
+
+#divSoLuongSanPham span {
+    color: #fff;
+    font-weight: 700;
+    font-family: var(--font-mono);
+}
+
+/* Filter by Name */
+.filterName {
+    margin: 15px auto;
+    text-align: center;
+}
+
+.filterName input {
+    padding: 0 16px;
+    height: 40px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 14px;
+    transition: .2s ease;
+    width: 280px;
+    max-width: 90%;
+}
+
+.filterName input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-tint);
+}
+
+/* Choosed filter chips */
+.choosedFilter {
+    margin: 12px auto;
+}
+
+.choosedFilter i {
+    transition: .2s ease;
+}
+
+.choosedFilter a:hover>h3>i {
+    color: #fff;
+}
+
+.choosedFilter a {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    color: #fff;
+    background: var(--primary);
+    border-radius: 999px;
+    margin: 3px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.choosedFilter a:hover {
+    background: var(--primary-dark);
+}
+
+/* ==== Khung san pham (banner theo chu de) ==== */
+.khungSanPham {
+    width: 100%;
+    margin: 60px 0 40px;
+    padding: 30px 20px 10px;
+    border-radius: var(--radius-l);
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    box-sizing: border-box;
+    box-shadow: var(--shadow-sm);
+}
+
+.khungSanPham h3.tenKhung {
+    display: inline-block;
+    line-height: 1.4em;
+    font-size: 1.3em;
+    text-align: center;
+    margin: 0 auto;
+    padding: .3em 1.2em;
+    border-radius: 999px;
+    color: white;
+    left: 50%;
+    position: relative;
+    transform: translate(-50%, -2.1em);
+    box-shadow: var(--shadow-md);
+}
+
+.khungSanPham li {
+    list-style-type: none;
+}
+
+/* Nut xem tat ca */
+.xemTatCa {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    text-align: center;
+    margin: 10px auto 0;
+    padding: .6em 1.4em;
+    border-radius: 999px;
+    color: var(--ink-soft);
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+    transition: .2s ease;
+    width: fit-content;
+}
+
+.xemTatCa:hover {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+}
+
+@media only screen and (max-width: 768px) {
+    .companyMenu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.2s ease-out;
+        margin: 0;
+    }
+
+    .companysFilter {
+        display: block;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .companysButton {
+        width: 80%;
+        background: var(--ink);
+        color: white;
+        padding: 10px 14px;
+        font-size: 14px;
+        border: none;
+        border-radius: var(--radius-s);
+        cursor: pointer;
+        margin-bottom: 5px;
+        transition: .2s ease;
+        text-align: center;
+    }
+
+    .companysButton p {
+        width: 55%;
+        float: left;
+        text-align: right;
+    }
+
+    .companysButton div {
+        width: 43%;
+        float: right;
+        text-align: left;
+    }
+}

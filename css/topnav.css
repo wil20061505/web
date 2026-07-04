@@ -1,0 +1,68 @@
+/* Top Navigation — thanh utility mỏng, nền navy đậm */
+.top-nav {
+    display: inline-block;
+    background: var(--primary-deep);
+    width: 100%;
+}
+
+/* Social Icon */
+.social-top-nav {
+    float: left;
+    display: table;
+}
+.social-top-nav a {
+    display: table-cell;
+    padding: 5px;
+    text-align: center;
+    font-size: 12px;
+    height: 2em;
+    width: 2em;
+    line-height: 2em;
+    color: rgba(255,255,255,.55);
+    background: transparent;
+    transition: .2s ease;
+}
+.social-top-nav a:hover { color: #fff; transform: translateY(-1px); }
+.fa-facebook:hover { color: #6C8DFF; }
+.fa-twitter:hover { color: #6C8DFF; }
+.fa-google:hover { color: #FF8A6E; }
+.fa-youtube:hover { color: #FF8A6E; }
+
+/* Quick link */
+.top-nav-quicklink {
+    float: right;
+}
+.top-nav-quicklink li {
+    display: inline-block;
+    font-size: 13px;
+}
+.top-nav-quicklink li a {
+    display: block;
+    color: rgba(255,255,255,.65);
+    padding: 10px 14px;
+    font-weight: 500;
+    transition: .15s ease;
+    border-bottom: 2px solid transparent;
+}
+.top-nav-quicklink li a:hover {
+    color: #fff;
+    border-bottom: 2px solid var(--primary);
+}
+.top-nav-quicklink li a:hover i {
+    color: var(--primary);
+}
+
+@media only screen and (max-width: 768px){
+    .social-top-nav{
+        float: none;
+        width: 50%;
+        margin: 0 auto;
+    }
+    .top-nav {
+        float: none;
+        width: 100%;
+    }
+    .top-nav-quicklink {
+        display: none;
+    }
+}

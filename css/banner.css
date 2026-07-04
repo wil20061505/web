@@ -1,0 +1,32 @@
+/* Banner */
+.banner {
+    background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%);
+    padding: 16px 0 8px;
+}
+.banner .owl-carousel {
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+.banner .owl-carousel img {
+    border-radius: var(--radius-l);
+}
+
+.smallbanner {
+    margin: 14px 0;
+}
+.smallbanner img {
+    border-radius: var(--radius-m);
+    transition: .2s ease;
+}
+.smallbanner img:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+@media only screen and (max-width: 768px){
+    .banner {
+        float: none;
+        width: 100%;
+    }
+}

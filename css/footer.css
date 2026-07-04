@@ -1,0 +1,64 @@
+/* Plc — cam kết dịch vụ */
+.plc {
+    background: var(--primary-deep);
+    color: rgba(255,255,255,.85);
+    font-size: 14px;
+    padding: 6px 0;
+}
+
+.plc ul {
+    width: 100%;
+    text-align: center;
+}
+
+.plc li {
+    width: 20%;
+    display: inline-block;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    line-height: 20px;
+    border-right: solid 1px rgba(255,255,255,.15);
+    margin: 5px 0;
+    vertical-align: middle;
+}
+
+.plc li:last-child {
+    border-right: none;
+}
+
+.plc a {
+    color: #8FB0FF;
+    font-weight: 600;
+}
+.plc a:hover { color: #fff; }
+
+/* ============= Footer ============= */
+.copy-right {
+    width: 100%;
+    text-align: center;
+    line-height: 44px;
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--ink);
+}
+
+.copy-right a {
+    color: rgba(255,255,255,.7);
+    transition: .2s ease;
+}
+
+.copy-right a:hover {
+    color: #fff;
+}
+
+@media only screen and (max-width: 768px){
+    .plc li {
+        float: none;
+        width: 100%;
+        border: 0;
+        border-top: solid 1px rgba(255,255,255,.15);
+        margin: 0;
+        text-align: center;
+    }
+    .plc li:first-child { border-top: none; }
+}

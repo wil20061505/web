@@ -1,0 +1,467 @@
+/* Phải thêm .chitietSanpham để không trùng với h1 của taikhoan */
+.chitietSanpham {
+    max-width: 1205px;
+    margin: 20px auto;
+}
+
+.chitietSanpham h1 {
+    display: block;
+    margin: 0 0 16px 10px;
+    float: left;
+    overflow: hidden;
+    font-size: 22px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 40px;
+}
+
+.rating {
+    margin: 20px auto;
+    width: 100%;
+    text-align: center;
+}
+
+.rating .fa-star,
+.rating .fa-star-o {
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.rowdetail {
+    display: block;
+    border-top: 1px solid var(--line);
+    padding: 20px 0;
+    margin-top: 5px;
+    clear: both;
+}
+
+.picture {
+    float: left;
+    overflow: hidden;
+    width: 33%;
+    position: relative;
+    display: block;
+    padding: 10px;
+}
+
+.picture img {
+    display: block;
+    height: auto;
+    margin: auto;
+    max-width: 100%;
+    border-radius: var(--radius-m);
+}
+
+.price_sale {
+    float: left;
+    position: relative;
+    width: 33%;
+    display: block;
+}
+
+.area_price {
+    display: block;
+    overflow: hidden;
+    line-height: 24px;
+    padding: 0 10px 10px;
+}
+
+.area_price strong {
+    display: inline-block;
+    overflow: hidden;
+    font-size: 26px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--accent-dark);
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+.area_price span {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 16px;
+    font-family: var(--font-mono);
+    text-decoration: line-through;
+    margin-left: 5px;
+    color: var(--muted);
+}
+
+.area_price label {
+    display: inline-block;
+    position: relative;
+    font-size: 11px;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 3px 8px;
+    height: auto;
+}
+
+.area_price label.tragop { background: #FF8A2B; margin: 0 0 0 5px; }
+.area_price label.giamgia {
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-dark) 100%);
+    margin: 0 0 0 5px;
+}
+.area_price label.moiramat { background: var(--primary); margin: 0 0 0 5px; }
+.area_price label.giareonline { background: var(--success); margin: 0 0 0 5px; }
+
+.ship {
+    background: #EAF8EF;
+    border-radius: var(--radius-s);
+    border: 1px solid #C9EBD4;
+    margin: 5px 10px 10px;
+    padding: 0 10px;
+    font-weight: 600;
+    line-height: 34px;
+}
+
+.ship i {
+    width: 19px;
+    height: 21px;
+    margin: 6px 10px 0 0;
+    float: left;
+    font-size: 18px;
+    color: var(--success);
+}
+
+.ship div {
+    border-left: 1px solid #C9EBD4;
+    display: block;
+    line-height: 34px;
+    padding-left: 10px;
+    margin-left: 28px;
+    color: var(--success);
+    max-width: 1200px;
+    font-size: 13px;
+}
+
+.area_promo {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    display: block;
+    overflow: hidden;
+    position: relative;
+    margin: 5px 10px 12px;
+    padding-bottom: 10px;
+    background: var(--surface);
+}
+
+.area_promo strong {
+    display: block;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 15px 15px 10px 15px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--ink-soft);
+}
+
+.area_promo .promo {
+    display: block;
+    overflow: hidden;
+    font-size: 14px;
+    padding: 0 15px 5px 40px;
+    color: var(--ink);
+}
+
+.promo i {
+    color: var(--success);
+    font-size: 18px;
+    float: left;
+    margin: 2px 0 0 -20px;
+}
+
+.area_order {
+    display: block;
+    overflow: hidden;
+    margin: 10px;
+}
+
+.area_order .buy_now {
+    display: block;
+    overflow: hidden;
+    padding: 12px 0;
+    border-radius: var(--radius-s);
+    font-size: 15px;
+    line-height: normal;
+    color: #fff;
+    text-align: center;
+    background: var(--primary);
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.area_order .buy_now:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.area_order .buy_now h3 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: 700;
+}
+
+.policy {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    padding-top: 10px;
+    margin: 0 10px 10px 10px;
+    padding-bottom: 5px;
+}
+
+.policy div {
+    display: block;
+    overflow: hidden;
+    padding: 8px 0 8px 5px;
+    font-size: 13px;
+    line-height: 20px;
+    margin: 0 10px;
+    border-bottom: 1px solid var(--bg);
+    position: relative;
+}
+
+.policy div i {
+    display: block;
+    width: 20px;
+    height: 17px;
+    float: left;
+    margin: 3px;
+    font-size: 16px;
+    color: var(--primary);
+}
+
+.policy div p {
+    margin: 0 0 0 28px;
+    color: var(--ink-soft);
+}
+
+.policy div.last {
+    border-bottom: 0;
+}
+
+.info_product {
+    width: 33%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    float: left;
+    display: block;
+    background: var(--surface);
+}
+
+.info_product h2 {
+    text-align: center;
+    font-size: 17px;
+    font-family: var(--font-display);
+    padding: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.info {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    padding: 0 5px;
+}
+
+.info li {
+    list-style: none;
+    display: table;
+    border-top: 1px solid var(--bg);
+    width: 100%;
+    padding: 8px 0;
+}
+.info li:first-child { border-top: none; }
+
+.info li p {
+    float: left;
+    margin: 5px 0;
+    width: 40%;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.info li i {
+    font-size: 22px;
+    color: var(--primary);
+}
+
+.info li div {
+    width: 60%;
+    float: left;
+    margin: 5px 0;
+    color: var(--ink);
+    font-size: 13px;
+    font-family: var(--font-mono);
+}
+
+/* =================== Comment Area ================= */
+.comment-area {
+    float: none;
+    width: 100%;
+}
+
+.comment-area h2 {
+    margin: 10px 0 10px 10px;
+    font-family: var(--font-display);
+}
+
+/* Chat comment */
+.comment {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: var(--radius-m);
+    padding: 14px;
+    margin: 10px 0;
+}
+
+.darker {
+    border-color: var(--line-strong);
+    background: var(--surface);
+}
+
+.comment::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+.comment>i {
+    float: left;
+    font-size: 36px;
+    margin-right: 12px;
+    color: var(--primary);
+}
+
+.comment h4 {
+    margin-right: 20px;
+    font-family: var(--font-body);
+}
+
+.comment h4 i.fa-star {
+    color: var(--gold);
+}
+
+.time {
+    float: left;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.time:before {
+    content: "\f017";
+    color: var(--muted);
+    font-family: FontAwesome;
+    display: inline-block;
+    margin-right: 4px;
+}
+
+.comment-content {
+    max-height: 450px;
+    overflow-y: auto;
+}
+
+/* ================== Binh luan ==================*/
+.guiBinhLuan {
+    box-sizing: border-box;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+}
+
+#inpBinhLuan {
+    box-sizing: border-box;
+    border: none;
+    display: block;
+    font-size: 15px;
+    width: 100%;
+    padding: 16px;
+    resize: vertical;
+}
+
+#btnBinhLuan {
+    display: block;
+    width: 100%;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    padding: 12px 28px;
+    font-size: 14px;
+    letter-spacing: .04em;
+    cursor: pointer;
+    text-align: center;
+    transition: .2s ease;
+}
+
+#btnBinhLuan:hover {
+    background: var(--primary-dark);
+}
+
+/* 5-star rating input */
+div.stars {
+    width: 250px;
+    display: inline-block;
+}
+
+input.star {
+    display: none;
+}
+
+label.star {
+    float: right;
+    padding: 10px;
+    font-size: 28px;
+    color: var(--line-strong);
+    transition: all .2s;
+}
+
+input.star:checked~label.star:before {
+    content: '\f005';
+    color: var(--gold);
+    transition: all .25s;
+}
+
+input.star-5:checked~label.star:before { color: #FFC94D; text-shadow: 0 0 16px rgba(255,176,32,.4); }
+input.star-1:checked~label.star:before { color: var(--danger); }
+input.star-2:checked~label.star:before { color: #FF8A2B; }
+input.star-3:checked~label.star:before { color: var(--gold); }
+
+label.star:hover {
+    transform: rotate(10deg) scale(1.25);
+}
+
+label.star:before {
+    content: '\f006';
+    font-family: FontAwesome;
+}
+
+/* ========================== responsive ============================*/
+@media only screen and (max-width: 768px) {
+    .picture,
+    .price_sale,
+    .info_product {
+        float: none;
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .chitietSanpham h1 {
+        float: none;
+        width: 100%;
+        margin: 0;
+        padding-left: 10px;
+    }
+
+    .commentsArea h2 {
+        text-align: center;
+    }
+}

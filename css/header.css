@@ -1,0 +1,294 @@
+/* Header */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 12;
+    background: var(--surface);
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 12px rgba(16,19,28,.03);
+}
+
+.header .smallmenu {
+    display: none;
+}
+
+/* Logo */
+.header .logo {
+    width: 210px;
+    height: 52px;
+    float: left;
+    transition: .15s ease;
+}
+.header .logo:hover { transform: scale(1.03); }
+.header .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    vertical-align: middle;
+    border-radius: var(--radius-s);
+}
+
+/* Content */
+.header .content{
+    width: calc(100% - 210px);
+    float: left;
+}
+
+/* Search */
+.search-header {
+    float: left;
+}
+
+form.input-search {
+    margin-left: 24px;
+    background: var(--bg);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 999px;
+    height: 42px;
+    width: 340px;
+    transition: .2s ease;
+}
+form.input-search:focus-within {
+    border-color: var(--primary);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--primary-tint);
+}
+.input-search input {
+    float: left;
+    padding-left: 18px;
+    border: none;
+    background: transparent;
+    border-radius: 999px 0 0 999px;
+    height: 100%;
+    width: calc(100% - 100px - 20px);
+    font-size: 14px;
+    color: var(--ink);
+}
+.input-search button {
+    float: right;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 18px 0 0;
+    color: var(--primary);
+    background: none;
+    width: 100px;
+    height: 100%;
+    border: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+.input-search button:hover { color: var(--primary-dark); }
+
+.tags {
+    margin: 8px 0 0 24px;
+    font-size: 12px;
+    color: var(--muted);
+}
+.tags a {
+    color: var(--ink-soft);
+    padding: 0 6px;
+}
+.tags a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* Autocomplete */
+.autocomplete {
+    position: relative;
+    height: 100%;
+}
+.autocomplete-items {
+    position: absolute;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-lg);
+    z-index: 99;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    overflow: hidden;
+}
+.autocomplete-items div {
+    padding: 10px 16px;
+    cursor: pointer;
+    background: var(--surface);
+    font-size: 14px;
+    border-bottom: 1px solid var(--line);
+}
+.autocomplete-items div:last-child { border-bottom: none; }
+.autocomplete-items div:hover {
+    background: var(--primary-tint);
+}
+.autocomplete-active {
+    background: var(--primary-tint) !important;
+    color: var(--primary-dark) !important;
+}
+
+/* Tools Member */
+.tools-member {
+    float: right;
+    display: table;
+    margin-left: 10px;
+    font-size: 14px;
+}
+
+.tools-member a {
+    position: relative;
+    padding: 5px 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+}
+.tools-member a:hover > i {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+}
+
+.tools-member i {
+    padding: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    transition: .2s ease;
+}
+.tools-member .fa-user { padding: 10px 12.5px; }
+.tools-member .fa-shopping-cart { padding: 10px 11px; }
+
+/* Member */
+.member {
+    position: relative;
+    float: left;
+    display: table-cell;
+}
+.member:hover > .menuMember{
+    z-index: 20;
+    transform: translateX(-40%) scale(1);
+    opacity: 1;
+}
+.member .menuMember {
+    position: absolute;
+    left: 0;
+    text-align: center;
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+    min-width: 180px;
+    transition: .15s ease;
+    transform: translateX(-40%) scale(0.95);
+    opacity: 0;
+    overflow: hidden;
+}
+.member .menuMember a {
+    display: block;
+    padding: 12px 0;
+    font-weight: 500;
+    color: var(--ink);
+}
+.member .menuMember a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+.member .hide {
+    display: none;
+}
+
+/* Cart */
+.cart {
+    float: left;
+    display: table-cell;
+    margin: 0 12px;
+    padding-left: 5px;
+}
+.cart-number {
+    position: absolute;
+    left: 1.5em;
+    bottom: -0.6em;
+    font-weight: 700;
+    font-size: .7em;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 50%;
+    width: 1.8em;
+    height: 1.8em;
+    line-height: 1.8em;
+    text-align: center;
+}
+.cart .cart-number {
+    transition: .3s ease;
+}
+
+.check-order {
+    float: left;
+    display: table-cell;
+    border-left: 1px solid var(--line);
+    margin-left: 5px;
+    padding-left: 5px;
+}
+
+@media only screen and (max-width: 768px){
+    .header .smallmenu {
+        display: block;
+        float: left;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-left: 10px;
+    }
+    .header .logo{
+        float: none;
+        width: 40%;
+        height: 40px;
+        margin: 0 auto;
+    }
+    .header .content{
+        float: none;
+        width: 100%;
+        margin-top: 10px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height .2s ease-out;
+    }
+    .search-header {
+        float: none;
+        width: 90%;
+        margin: 0 auto;
+    }
+    form.input-search {
+        float: none;
+        width: 97%;
+        margin: 0 auto;
+    }
+    .input-search input {
+        padding-left: 12px;
+        width: calc(100% - 100px - 5px);
+    }
+    .tags {
+        width: 100%;
+        margin: 8px 0 0 0;
+        text-align: center;
+    }
+    .tools-member {
+        width: 100%;
+        margin: 10px auto;
+    }
+    .member, .cart {
+        float: left;
+        width: 50%;
+        height: 35px;
+        margin: 0;
+        text-align: center;
+        padding: 0;
+    }
+    .member:hover > .menuMember {
+        transform: translateX(0%) scale(1);
+        width: 90%;
+    }
+}

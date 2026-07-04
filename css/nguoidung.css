@@ -1,0 +1,114 @@
+.infoUser {
+    max-width: 640px;
+    margin: 30px auto;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-sm);
+}
+
+.infoUser table {
+    border-collapse: collapse;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.infoUser table th {
+    font-size: 22px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    padding: 10px 5px 20px;
+    text-align: center;
+    color: var(--ink);
+}
+
+.infoUser table td {
+    font-size: 15px;
+    padding: 8px 6px;
+}
+.infoUser table td:first-child {
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-align: right;
+    width: 35%;
+}
+
+.infoUser input {
+    font-size: 15px;
+    border-radius: var(--radius-s);
+    text-align: center;
+    transition: .2s ease;
+    border: 1.5px solid var(--line-strong);
+    padding: 8px 10px;
+    width: 100%;
+    background: var(--bg);
+}
+.infoUser input:focus {
+    border-color: var(--primary);
+    background: var(--surface);
+}
+
+.infoUser input:read-only {
+    border: 1.5px solid transparent;
+    background: transparent;
+    color: var(--ink);
+}
+
+/* Nút sửa thông tin */
+.infoUser .fa-pencil {
+    text-align: center;
+    border-radius: var(--radius-s);
+    font-size: 1em;
+    padding: 8px;
+    transition: .2s ease;
+    cursor: pointer;
+    min-width: 70px;
+    color: var(--primary);
+    border: 1.5px solid var(--primary-tint);
+}
+
+.infoUser .fa-pencil:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+/* Thay đổi mật khẩu */
+#khungDoiMatKhau {
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+}
+#khungDoiMatKhau tr td {
+    padding: 0;
+}
+#khungDoiMatKhau tr td div {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s ease;
+}
+
+/* active */
+#khungDoiMatKhau.active, #khungDoiMatKhau.active tr td {
+    padding: 8px 0;
+}
+#khungDoiMatKhau.active td div {
+    max-height: 100px;
+    transition: max-height .5s ease;
+}
+
+#khungDoiMatKhau button {
+    width: 100%;
+    padding: 10px;
+    border-radius: var(--radius-s);
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+#khungDoiMatKhau button:hover {
+    background: var(--primary-dark);
+}

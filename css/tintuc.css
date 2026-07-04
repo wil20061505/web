@@ -1,0 +1,33 @@
+.body-tintuc {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.tintuc-info {
+    min-height: 170px;
+    border-bottom: 1px solid var(--line);
+    margin-top: 5px;
+    padding: 12px 0;
+}
+.tintuc-info::after { content: ""; display: table; clear: both; }
+
+.tintuc-info img {
+    border: 1px solid var(--line);
+    float: left;
+    margin-right: 16px;
+    padding: 5px;
+    border-radius: var(--radius-m);
+    height: 148px;
+    width: 224px;
+    object-fit: cover;
+}
+
+.tintuc-info a { color: var(--ink); font-weight: 600; }
+.tintuc-info a:hover { color: var(--primary); }
+
+.tintuc-info h5 {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--muted);
+}

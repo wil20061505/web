@@ -1,0 +1,29 @@
+.pagination {
+    clear: both;
+    position: relative;
+    text-align: center;
+    margin: 30px 0;
+}
+
+.pagination a {
+    display: inline-block;
+    margin: 4px;
+    padding: 10px 16px;
+    border-radius: var(--radius-s);
+    color: var(--ink-soft);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s ease;
+    border: 1.5px solid transparent;
+}
+
+.pagination a:hover:not(.current) {
+    background: var(--surface);
+    border-color: var(--line-strong);
+}
+
+.pagination .current {
+    color: white;
+    background: var(--primary);
+}

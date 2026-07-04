@@ -1,0 +1,175 @@
+#khongCoSanPham {
+    opacity: 0;
+    width: 0;
+    color: var(--danger);
+    font-size: 20px;
+    font-weight: 600;
+    height: 310px;
+}
+
+/* Home Product grid */
+.homeproduct {
+    list-style-type: none;
+    gap: 16px;
+}
+
+/* <li> trong homeproduct có class="sanPham" , khai báo trong classes.js */
+.sanPham {
+    position: relative;
+    width: 228px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    transition: .25s ease;
+}
+.sanPham::before {
+    /* vệt sáng OLED phía trên, chỉ hiện khi hover */
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
+}
+.sanPham:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+.sanPham:hover::before {
+    transform: scaleX(1);
+}
+.sanPham a {
+    display: block;
+    position: relative;
+    padding: 14px 0 10px;
+    height: 300px;
+}
+.sanPham a .price span {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 12px;
+    text-decoration: line-through;
+    margin-left: 6px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+}
+
+/* Hinh anh san pham */
+.sanPham a img {
+    display: block;
+    margin: 12px auto;
+    transition: .25s ease;
+    width: 176px;
+    height: 176px;
+    object-fit: contain;
+}
+.sanPham a:hover > img {
+    transform: translateY(-6px) scale(1.03);
+}
+/* Ten san pham */
+.sanPham h3 {
+    display: block;
+    padding: 0 14px;
+    color: var(--ink);
+    line-height: 1.35em;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: var(--font-body);
+    height: 2.7em;
+    overflow: hidden;
+}
+.sanPham a:hover h3 {
+    color: var(--primary);
+}
+
+/* Price — dùng font mono cho cảm giác "spec sheet" */
+.sanPham .price {
+    display: block;
+    padding: 6px 14px 0;
+}
+.sanPham strong {
+    display: inline-block;
+    vertical-align: middle;
+    overflow: hidden;
+    font-size: 15px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--accent-dark);
+    line-height: 15px;
+}
+
+/* Rating */
+.sanPham .ratingresult {
+    padding: 6px 14px;
+}
+.sanPham .ratingresult span {
+    display: inline-block;
+    top: 1px;
+    margin-left: 6px;
+    vertical-align: middle;
+    font-size: 12px;
+    color: var(--muted);
+}
+.fa-star, .fa-star-o {
+    color: var(--gold);
+    font-size: 12px;
+}
+
+/* Khuyen mai labels */
+.sanPham label {
+    z-index: 1;
+    display: inline-block;
+    position: absolute;
+    top: 195px;
+    left: 12px;
+    font-size: 11px;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 3px 8px;
+    height: auto;
+    letter-spacing: .01em;
+}
+.sanPham label.giamgia {
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-dark) 100%);
+}
+.fa-bolt {
+    width: 18px;
+    height: 18px;
+    text-align: center;
+    line-height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+}
+.sanPham label.tragop { background: #FF8A2B; }
+.sanPham label.giareonline { background: var(--success); }
+.sanPham label.moiramat { background: var(--primary); }
+
+/* Them Vao Gio Hang */
+.themvaogio {
+    z-index: 20;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 50%;
+    width: 1.6em;
+    height: 1.6em;
+    font-size: 1.4em;
+    color: var(--ink-soft);
+    background: var(--surface);
+    transition: .2s ease;
+    cursor: pointer;
+}
+.themvaogio:hover {
+    color: #fff;
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 8px 16px rgba(47,94,255,.3);
+}
+.themvaogio:active {
+    box-shadow: none;
+    transform: scale(0.95);
+}

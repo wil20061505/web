@@ -1,0 +1,196 @@
+/* Bảng giỏ hàng */
+.listSanPham {
+    margin: 40px auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+}
+
+.listSanPham th {
+    border: none;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 12px;
+    text-align: left;
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.listSanPham td {
+    border-bottom: 1px solid var(--line);
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.listSanPham tr td:first-child,
+.listSanPham tr th {
+    text-align: center;
+}
+
+.listSanPham tr:nth-of-type(even) {
+    background: var(--bg);
+}
+
+.listSanPham tr:not(:last-child):hover {
+    background: var(--primary-tint);
+}
+
+/* Last child là dòng tổng tiền */
+.listSanPham tr:last-child {
+    text-align: center;
+    background: var(--ink);
+    color: #fff;
+}
+.listSanPham tr:last-child td {
+    border-bottom: none;
+    font-weight: 700;
+}
+
+.listSanPham tr:last-child button {
+    margin: 10px 5px;
+}
+
+/* Số lượng */
+.listSanPham .soluong {
+    text-align: center;
+}
+
+.listSanPham .soluong button {
+    width: 30px;
+    height: 30px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-s);
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.listSanPham .soluong button:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.listSanPham .soluong input {
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+    font-size: 14px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    text-align: center;
+    width: 4.5em;
+    height: 2.2em;
+}
+
+/* Link sản phẩm */
+.noPadding {
+    padding: 0 0 0 10px;
+    line-height: 2.5em;
+}
+
+.listSanPham td a {
+    display: block;
+    position: relative;
+    padding: 5px 0;
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.listSanPham td a:hover {
+    color: var(--primary);
+}
+
+.smallImg {
+    max-width: 90px;
+    max-height: 90px;
+    border-radius: var(--radius-s);
+}
+
+/* Hình ảnh sản phẩm phóng to khi hover */
+.imgHide img {
+    position: absolute;
+    right: -130px;
+    width: 150px;
+    height: 0;
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-lg);
+    transition: .15s ease;
+    z-index: 5;
+}
+
+.imgHide a:hover img {
+    height: 150px;
+}
+
+/* Cột Giá tiền canh lề phải */
+.alignRight {
+    text-align: right;
+    padding-right: 24px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--accent-dark);
+}
+
+/* Nút xóa */
+.fa-trash {
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    color: var(--muted);
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.fa-trash:hover {
+    color: var(--danger);
+    transform: scale(1.3);
+}
+
+/* Nút thanh toán */
+.thanhtoan {
+    background: var(--primary);
+    border: none;
+    color: white;
+    padding: 14px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: var(--radius-s);
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.thanhtoan:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.xoaHet {
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: var(--radius-s);
+    cursor: pointer;
+    padding: 10px 18px;
+    text-align: center;
+    transition: .2s ease;
+}
+
+.xoaHet:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+}

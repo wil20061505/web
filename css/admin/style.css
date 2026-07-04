@@ -1,0 +1,524 @@
+/* =========================================================
+   ADMIN — THE GIOI DIEN THOAI
+   Bảng điều khiển tối, dùng chung token màu với site chính
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+    --ink: #10131C;
+    --ink-soft: #A3A9BD;
+    --muted: #6E7387;
+    --bg: #0B0D14;
+    --panel: #12151F;
+    --surface: #171B27;
+    --line: #262B3B;
+    --line-strong: #333952;
+
+    --primary: #2F5EFF;
+    --primary-dark: #1E3FCC;
+    --primary-tint: rgba(47,94,255,.15);
+
+    --accent: #FF5B3D;
+    --gold: #FFB020;
+    --success: #1FAE6B;
+    --danger: #FF5A5A;
+
+    --font-display: 'Space Grotesk', 'Inter', sans-serif;
+    --font-body: 'Inter', 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', monospace;
+
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 20px;
+    --shadow-md: 0 12px 28px rgba(0,0,0,.35);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    outline: none;
+    box-sizing: border-box;
+    font-family: var(--font-body);
+}
+
+body, html {
+    background: var(--bg);
+    color: var(--ink-soft);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 12px 0;
+}
+
+a {
+    text-decoration: none;
+    color: var(--ink-soft);
+}
+
+/* ==================== header ==================== */
+header {
+    z-index: 10;
+    width: 100%;
+    padding: 18px 24px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+}
+
+header h2 {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -.01em;
+}
+header h2::before {
+    content: "●";
+    color: var(--primary);
+    margin-right: 10px;
+    font-size: .7em;
+    vertical-align: middle;
+}
+
+/* =========== Menu ================= */
+.sidebar {
+    float: left;
+    width: 210px;
+    background: var(--panel);
+    min-height: calc(100vh - 64px);
+    border-right: 1px solid var(--line);
+}
+
+.sidebar .nav {
+    list-style-type: none;
+    padding: 16px 10px;
+}
+
+.sidebar .nav-title {
+    padding: .8rem 1rem;
+    font-size: .75em;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.sidebar .nav-item {
+    position: relative;
+    margin: 2px 0;
+    border-radius: var(--radius-s);
+    transition: background .2s ease;
+    overflow: hidden;
+}
+
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    padding: .8em 1em;
+    color: var(--ink-soft);
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    background: 0 0;
+    cursor: pointer;
+    border-radius: var(--radius-s);
+}
+
+.sidebar .nav-link.active,
+.sidebar .nav-link.active i {
+    background: var(--primary);
+    color: #fff;
+}
+
+.sidebar .nav-link:hover:not(.active),
+.sidebar .nav-link:hover:not(.active) i {
+    background: var(--surface);
+    color: #fff;
+}
+
+.sidebar .nav-link i {
+    display: inline-block;
+    width: 1.3em;
+    margin: 0 .6rem 0 0;
+    font-size: 1em;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ==================== main ==================== */
+.main {
+    float: left;
+    width: calc(100% - 210px);
+    padding: 24px;
+}
+
+.main>div {
+    display: none;
+}
+
+/* =================== Ảnh ================ */
+.hideImg td img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 0;
+    border-radius: var(--radius-s);
+    box-shadow: var(--shadow-md);
+    transition-duration: .15s;
+    z-index: 2;
+}
+
+.hideImg td:hover img {
+    height: 150px;
+}
+
+.hinhDaiDien {
+    max-height: 100px;
+    max-width: 100px;
+    border-radius: var(--radius-s);
+}
+
+/* ==================== table ====================== */
+.table-outline {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+}
+
+.table-header {
+    width: 100%;
+    border-radius: var(--radius-m) var(--radius-m) 0 0;
+    overflow: hidden;
+}
+
+.table-header th {
+    color: #fff;
+    background: var(--surface);
+    border-color: var(--line);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: .01em;
+}
+
+.table-header th {
+    cursor: pointer;
+}
+
+.table-header th i {
+    transform: scale(0);
+    transition-duration: .2s;
+    color: var(--primary);
+}
+
+.table-header th:hover i {
+    transform: scale(1)
+}
+
+.table-header th,
+.table-content td {
+    padding: .85rem;
+    text-align: center;
+    vertical-align: top;
+    border-top: 1px solid var(--line);
+}
+
+.table-content {
+    min-height: 200px;
+    max-height: 550px;
+    overflow: auto;
+    margin: 0 auto;
+    width: 100%;
+    background: var(--panel);
+}
+
+.table-content tr:nth-of-type(even) {
+    background: var(--surface);
+}
+
+.table-content td {
+    position: relative;
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+.table-content td a {
+    display: block;
+    color: #fff;
+    font-weight: 500;
+}
+
+.table-content td a:hover {
+    color: var(--primary);
+}
+
+.table-content td i {
+    padding: .4em;
+    cursor: pointer;
+    color: var(--muted);
+    transition: .15s ease;
+}
+
+.table-content td i.fa-wrench:hover { color: var(--primary); }
+.table-content td i.fa-trash:hover { color: var(--danger); }
+.table-content td i.fa-check:hover { color: var(--success); }
+.table-content td i.fa-remove:hover { color: var(--danger); }
+
+/* footer table */
+.table-footer {
+    background: var(--surface);
+    padding: .85rem;
+    vertical-align: top;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 var(--radius-m) var(--radius-m);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.table-footer input,
+.table-footer button,
+.table-footer select {
+    padding: 9px 14px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-s);
+    background: var(--panel);
+    color: #fff;
+    font-size: 13px;
+}
+.table-footer input:focus, .table-footer select:focus {
+    border-color: var(--primary);
+}
+
+.table-footer button {
+    cursor: pointer;
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.table-footer button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+/* ================== overlay (thêm/sửa) ====================== */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    z-index: 14;
+    transition: .2s ease;
+    transform: scale(0);
+    background: rgba(5, 6, 10, .85);
+    backdrop-filter: blur(3px);
+}
+
+.overlayTable {
+    margin: 50px auto;
+    width: auto;
+    min-width: 420px;
+    background: var(--panel);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.overlayTable td:first-child {
+    text-align: right;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.overlayTable input,
+.overlayTable select {
+    padding: 7px 12px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+    color: #fff;
+}
+.overlayTable input:focus, .overlayTable select:focus {
+    border-color: var(--primary);
+}
+
+.overlayTable input[type="file"] {
+    background: transparent;
+    border: none;
+    color: var(--ink-soft);
+}
+
+.close {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    font-size: 2.4rem;
+    width: 1.2em;
+    height: 1.2em;
+    line-height: 1.2em;
+    text-align: center;
+    color: rgba(255,255,255,.6);
+    cursor: pointer;
+    transition: .2s ease;
+    border-radius: 50%;
+}
+
+.close:hover {
+    color: #fff;
+    background: var(--danger);
+}
+
+/* Div Tìm theo ngày */
+.timTheoNgay {
+    float: left;
+    margin-right: 20px;
+    padding-right: 14px;
+    color: var(--ink-soft);
+    border-right: 1.5px solid var(--line);
+}
+
+/* ========================== Thong ke ========================= */
+.thongke .canvasContainer {
+    display: inline-block;
+    width: 49%;
+    margin: 25px 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    padding: 16px;
+}
+
+.flexContain {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* ========================= tooltip ====================== */
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 50px;
+    background: var(--ink);
+    color: #fff;
+    text-align: center;
+    border-radius: var(--radius-s);
+    padding: 5px;
+    position: absolute;
+    z-index: 21;
+    bottom: -150%;
+    left: 50%;
+    margin-left: -25px;
+    opacity: 0;
+    font-size: 11px;
+    transition: opacity 0.25s;
+}
+
+.tooltip .tooltiptext::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent var(--ink) transparent;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* ======================== Toggle Switch ======================= */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 18px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--line-strong);
+    transition: .3s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 2px;
+    bottom: 2px;
+    background: white;
+    transition: .3s;
+}
+
+input:checked+.slider {
+    background: var(--primary);
+}
+
+input:focus+.slider {
+    box-shadow: 0 0 0 3px var(--primary-tint);
+}
+
+input:checked+.slider:before {
+    transform: translateX(16px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* ========= ScrollBar ============ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--panel); }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* responsive */
+@media only screen and (max-width: 768px){
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+    .sidebar .nav-item {
+        float: left;
+        width: 16%;
+    }
+
+    hr { display: none; }
+
+    .main {
+        width: 100%;
+    }
+}
